@@ -1,0 +1,10 @@
+﻿Category,Academic,Examination,Faculty-related,Financial,Harassment,Hostel,Infrastructure,Mental wellbeing,Other
+Academic,24,0,0,0,1,0,0,0,1
+Examination,0,25,0,0,0,0,0,0,0
+Faculty-related,0,0,20,0,0,0,0,0,0
+Financial,1,2,0,16,1,0,0,0,0
+Harassment,0,0,0,0,24,0,0,0,0
+Hostel,0,0,0,0,0,21,2,0,0
+Infrastructure,5,0,0,0,0,0,15,0,0
+Mental wellbeing,0,0,0,0,2,0,0,18,0
+Other,0,0,0,0,0,0,0,0,25

@@ -1,0 +1,73 @@
+﻿complaint,actual_category,Semantic Baseline,Model V1,Model V2
+Our weekly lectures are reduced without explanation,Academic,Academic,Academic,Academic
+The course instructor skipped three important units,Academic,Academic,Academic,Academic
+Two subjects have lectures at the same time,Academic,Faculty-related,Faculty-related,Faculty-related
+The learning portal does not contain our course notes,Academic,Financial,Academic,Academic
+హాజరు పట్టికలో నా పేరు కనిపించడం లేదు,Academic,Hostel,Other,Other
+మాకు పాఠ్యాంశాలను వివరించడం లేదు,Academic,Hostel,Academic,Academic
+Class schedule daily change chestunnaru,Academic,Academic,Academic,Academic
+हमें नियमित प्रयोगात्मक कक्षाएं नहीं मिल रही हैं,Academic,Academic,Academic,Academic
+My internal assessment score was entered under another subject,Examination,Examination,Examination,Examination
+The university published an incomplete marksheet,Examination,Academic,Academic,Academic
+My application for scrutiny of answer scripts is pending,Examination,Examination,Academic,Examination
+The exam portal rejected my registration before the deadline,Examination,Examination,Examination,Examination
+నా జవాబు పత్రం సరిగా దిద్దలేదు,Examination,Hostel,Financial,Examination
+పరీక్ష రాసినప్పటికీ మార్కులు నమోదు కాలేదు,Examination,Hostel,Financial,Examination
+Semester result lo subject grade missing undi,Examination,Examination,Examination,Examination
+मेरी उत्तर पुस्तिका के अंक गलत जोड़े गए हैं,Examination,Examination,Examination,Examination
+Our lecturer gives special privileges to selected students,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+A professor dismisses every question I ask,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+The instructor behaves rudely whenever students seek guidance,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+Faculty members refuse to meet students during consultation hours,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+అధ్యాపకులు కొంతమంది విద్యార్థులకే ప్రాధాన్యం ఇస్తున్నారు,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+మా అధ్యాపకులు విద్యార్థుల అభిప్రాయాలను పట్టించుకోవడం లేదు,Faculty-related,Hostel,Faculty-related,Faculty-related
+Lecturer andarini equal ga treat cheyatledu,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+प्रोफेसर कुछ छात्रों को अनुचित प्राथमिकता देते हैं,Faculty-related,Faculty-related,Faculty-related,Faculty-related
+An unexplained amount was added to my semester invoice,Financial,Financial,Financial,Financial
+My educational grant has not reached my bank account,Financial,Financial,Financial,Financial
+The accounts office refuses to correct a duplicate payment,Financial,Financial,Financial,Financial
+I need more time to pay my tuition installment,Financial,Financial,Financial,Financial
+నా ఖాతాలో ఉపకార వేతనం జమ కాలేదు,Financial,Hostel,Financial,Financial
+చెల్లించాల్సిన రుసుము తప్పుగా చూపిస్తున్నారు,Financial,Hostel,Financial,Financial
+Fees receipt generate avvaledu amount deduct ayyindi,Financial,Financial,Financial,Financial
+मेरे खाते में शिक्षा सहायता राशि जमा नहीं हुई,Financial,Financial,Financial,Financial
+A group keeps mocking my appearance every day,Harassment,Harassment,Harassment,Harassment
+Someone follows me after classes despite my objections,Harassment,Harassment,Harassment,Harassment
+Students are circulating humiliating pictures of me,Harassment,Harassment,Harassment,Harassment
+A senior forces juniors to perform embarrassing tasks,Harassment,Harassment,Harassment,Harassment
+కొంతమంది నన్ను రోజూ భయపెడుతున్నారు,Harassment,Harassment,Harassment,Harassment
+నా అనుమతి లేకుండా వ్యక్తిగత చిత్రాలను పంపుతున్నారు,Harassment,Hostel,Other,Other
+Seniors force chesi embarrassing tasks cheyistunnaru,Harassment,Harassment,Harassment,Harassment
+कुछ छात्र लगातार मेरा मजाक उड़ाते हैं,Harassment,Harassment,Harassment,Harassment
+Residents are receiving meals that smell rotten,Hostel,Hostel,Hostel,Hostel
+The dormitory has no functioning shower facilities,Hostel,Hostel,Hostel,Hostel
+My residential room has a broken window,Hostel,Hostel,Infrastructure,Hostel
+The accommodation supervisor ignores pest problems,Hostel,Hostel,Hostel,Hostel
+వసతి గృహంలో పడకలు సరిపోవడం లేదు,Hostel,Hostel,Hostel,Hostel
+హాస్టల్ భోజనంలో పురుగులు కనిపిస్తున్నాయి,Hostel,Hostel,Hostel,Hostel
+Mess lo rice sarigga cook cheyatledu,Hostel,Hostel,Hostel,Hostel
+छात्रावास के स्नानघर में पानी नहीं आता,Hostel,Infrastructure,Hostel,Hostel
+The projector in our lecture hall displays nothing,Infrastructure,Infrastructure,Infrastructure,Infrastructure
+The campus water cooler has stopped functioning,Infrastructure,Infrastructure,Infrastructure,Infrastructure
+Several laboratory machines cannot be switched on,Infrastructure,Infrastructure,Infrastructure,Infrastructure
+The library lights flicker continuously,Infrastructure,Infrastructure,Infrastructure,Infrastructure
+కాలేజీ మెట్ల దగ్గర విద్యుత్ తీగలు బయటకు వచ్చాయి,Infrastructure,Hostel,Infrastructure,Infrastructure
+గ్రంథాలయంలో కూర్చోవడానికి కుర్చీలు సరిపోవడం లేదు,Infrastructure,Hostel,Infrastructure,Other
+Seminar hall projector work avvatledu,Infrastructure,Academic,Academic,Academic
+कॉलेज की प्रयोगशाला में उपकरण खराब हैं,Infrastructure,Infrastructure,Infrastructure,Infrastructure
+I feel overwhelmed and cannot manage my daily routine,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+I have lost motivation and struggle to sleep,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+I feel disconnected from everyone around me,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+I need someone to discuss my emotional difficulties with,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+నాకు రోజూ భయం మరియు ఆందోళన కలుగుతున్నాయి,Mental wellbeing,Harassment,Mental wellbeing,Mental wellbeing
+నా భావాలను ఎవరితో పంచుకోవాలో తెలియడం లేదు,Mental wellbeing,Hostel,Mental wellbeing,Other
+Daily tension valla sleep sarigga ravatledu,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+मुझे अपनी भावनात्मक परेशानियों के लिए सहायता चाहिए,Mental wellbeing,Mental wellbeing,Mental wellbeing,Mental wellbeing
+Where can I register for the campus photography society,Other,Other,Other,Other
+I misplaced my student access card near the auditorium,Other,Academic,Other,Other
+The office has misspelled my surname in student records,Other,Academic,Other,Other
+I need information about intercollege cultural competitions,Other,Other,Academic,Other
+కాలేజీ క్రీడా సంఘంలో చేరడానికి వివరాలు కావాలి,Other,Hostel,Other,Other
+నా విద్యార్థి గుర్తింపు కార్డు కనిపించడం లేదు,Other,Hostel,Other,Other
+College fest registration details ekkada dorukutayi,Other,Other,Other,Other
+मुझे कॉलेज के सांस्कृतिक कार्यक्रमों की जानकारी चाहिए,Other,Other,Academic,Other
