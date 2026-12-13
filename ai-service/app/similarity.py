@@ -1,6 +1,6 @@
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from app.classifier import LightweightTFIDF
+
 
 
 def compare_complaints(text, candidates):
@@ -27,13 +27,9 @@ def compare_complaints(text, candidates):
     except Exception:
 
         try:
-            vectors = TfidfVectorizer(
-                ngram_range=(1, 2)
-            ).fit_transform(documents)
+            vectors = LightweightTFIDF().fit_transform(documents)
 
-            scores = cosine_similarity(
-                vectors[0:1], vectors[1:]
-            )[0]
+            scores = (vectors[0:1] @ vectors[1:].T)[0]
 
         except ValueError:
             scores = np.zeros(len(candidates))

@@ -1,6 +1,7 @@
 import re
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+from collections import Counter
+
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 categories = {
@@ -117,10 +118,74 @@ documents = [
     for label in labels
 ]
 
-vectorizer = TfidfVectorizer(
-    ngram_range=(1, 2),
-    sublinear_tf=True,
-    stop_words="english"
+STOP_WORDS = set("""
+a an and are as at be been but by for from had has have
+he her his i in is it its me my no not of on or our
+she so than that the their them they this to too up
+us was we were what when where which who will with
+would you your
+""".split())
+
+
+def tokenize(text, remove_stopwords=False):
+    words = re.findall(r"\b\w\w+\b", text.lower())
+
+    if remove_stopwords:
+        words = [w for w in words if w not in STOP_WORDS]
+
+    return words + [
+        words[i] + " " + words[i + 1]
+        for i in range(len(words) - 1)
+    ]
+
+
+class LightweightTFIDF:
+
+    def __init__(self, sublinear=False, stopwords=False):
+        self.sublinear = sublinear
+        self.stopwords = stopwords
+
+    def fit_transform(self, documents):
+        counts = [
+            Counter(tokenize(d, self.stopwords))
+            for d in documents
+        ]
+
+        terms = sorted(set().union(*[set(c) for c in counts]))
+        self.vocabulary = {t: i for i, t in enumerate(terms)}
+
+        self.idf = np.array([
+            np.log(
+                (1 + len(documents)) /
+                (1 + sum(t in c for c in counts))
+            ) + 1
+            for t in terms
+        ])
+
+        return self.transform(documents)
+
+    def transform(self, documents):
+        result = np.zeros(
+            (len(documents), len(self.vocabulary)),
+            dtype=np.float64
+        )
+
+        for i, document in enumerate(documents):
+            counts = Counter(tokenize(document, self.stopwords))
+
+            for term, count in counts.items():
+                if term in self.vocabulary:
+                    j = self.vocabulary[term]
+                    tf = 1 + np.log(count) if self.sublinear else count
+                    result[i, j] = tf * self.idf[j]
+
+        norms = np.linalg.norm(result, axis=1, keepdims=True)
+        return result / np.maximum(norms, 1e-12)
+
+
+vectorizer = LightweightTFIDF(
+    sublinear=True,
+    stopwords=True
 )
 
 vectors = vectorizer.fit_transform(documents)
@@ -146,9 +211,7 @@ def classify(text):
 
     vector = vectorizer.transform([clean])
 
-    similarities = cosine_similarity(
-        vector, vectors
-    )[0]
+    similarities = (vector @ vectors.T)[0]
 
     scores = {}
 
