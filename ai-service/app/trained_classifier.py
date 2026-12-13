@@ -1,8 +1,9 @@
-import joblib
+
 import numpy as np
 
 from pathlib import Path
 from app.semantic_engine import model, routing
+from app.numpy_classifier import classifier
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -10,7 +11,6 @@ MODEL_PATH = (
     ROOT / "models_v2" / "complaint_classifier.joblib"
 )
 
-classifier = joblib.load(MODEL_PATH)
 
 
 def predict_complaint(text):

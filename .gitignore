@@ -21,3 +21,7 @@ ai-service/final_model/
 .cache/
 .vscode/
 .DS_Store
+onnx_env/
+ai-service/models_onnx/original/
+ai-service/models_onnx/
+onnx_env/

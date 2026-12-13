@@ -1,9 +1,6 @@
-from sentence_transformers import SentenceTransformer
+from app.onnx_engine import model
 import numpy as np
 
-model = SentenceTransformer(
-    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-)
 
 examples = {
     "Academic": [

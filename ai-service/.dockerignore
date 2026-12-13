@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.git/
+models_v1/
+final_model/
+dataset/
+training/
+.cache/
