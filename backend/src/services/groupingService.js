@@ -66,7 +66,12 @@ export default async function groupComplaint(complaintId) {
             text: `${group.title} ${group.summary}`
           }))
         },
-        { timeout: 10000 }
+        {
+  timeout: 120000,
+  headers: {
+    "X-AI-Key": process.env.AI_API_KEY
+  }
+}
       );
 
       const best = response.data.matches?.[0];
