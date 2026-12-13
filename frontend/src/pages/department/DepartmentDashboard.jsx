@@ -1,3 +1,4 @@
+﻿import { useSearchParams } from "react-router-dom";
 
 import { useEffect, useState } from "react";
 
@@ -20,6 +21,8 @@ import IdentityRequestCard from "../../components/IdentityRequestCard";
 import AbuseIntelligence from "../../components/AbuseIntelligence";
 
 export default function DepartmentDashboard() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const reference = searchParams.get("reference");
   const [groups, setGroups] = useState([]);
   const [selected, setSelected] = useState(null);
   const [details, setDetails] = useState(null);
@@ -58,6 +61,52 @@ export default function DepartmentDashboard() {
       setError("Unable to open complaint");
     }
   };
+
+  useEffect(() => {
+  if (!reference) return;
+
+  let active = true;
+
+  const openReferencedComplaint = async () => {
+    try {
+      const res = await api.get("/department/groups");
+
+      if (!active) return;
+
+      setGroups(res.data);
+
+      const matchedGroup = res.data.find(
+        g => g.groupId === reference ||
+             g._id === reference
+      );
+
+      if (matchedGroup) {
+        setFilter("all");
+        openGroup(matchedGroup);
+      } else {
+        setError("Complaint unavailable or transferred.");
+      }
+    } catch {
+      if (active) {
+        setError("Unable to retrieve complaint.");
+      }
+    } finally {
+      if (active) {
+        setSearchParams(previous => {
+          const params = new URLSearchParams(previous);
+          params.delete("reference");
+          return params;
+        }, { replace: true });
+      }
+    }
+  };
+
+  openReferencedComplaint();
+
+  return () => {
+    active = false;
+  };
+}, [reference]);
 
   // Update complaint status
   const update = async (e) => {
@@ -209,7 +258,7 @@ export default function DepartmentDashboard() {
         {visible.map((g) => (
           <div
             key={g._id}
-            className="border border-slate-200 rounded-2xl p-5 mb-4"
+            className={`border rounded-2xl p-5 mb-4 ${g.status === "escalated" ? "border-red-500 bg-red-50" : "border-slate-200"}`}
           >
             <div className="flex justify-between flex-wrap gap-3">
 
@@ -300,7 +349,17 @@ export default function DepartmentDashboard() {
 
             </div>
 
-            <h3 className="font-bold text-lg">
+            <p className="text-indigo-600 font-semibold mb-2">
+  Reference: {selected.groupId}
+</p>
+
+{selected.status === "escalated" && (
+  <div className="bg-red-100 text-red-700 rounded-xl p-3 mb-4">
+    Response deadline exceeded. Immediate review required.
+  </div>
+)}
+
+<h3 className="font-bold text-lg">
               {selected.title}
             </h3>
 
@@ -422,3 +481,4 @@ export default function DepartmentDashboard() {
     </DashboardLayout>
   );
 }
+

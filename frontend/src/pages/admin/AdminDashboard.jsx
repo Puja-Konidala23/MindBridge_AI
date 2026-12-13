@@ -11,7 +11,7 @@ import DisclosurePanel from "../../components/DisclosurePanel";
 import AuditDashboard from "./AuditDashboard";
 import MessageModeration from "./MessageModeration";
 import IdentityApproval from "./IdentityApproval";
-
+import ComplaintReferenceViewer from "./ComplaintReferenceViewer";
 export default function AdminDashboard() {
   const [students, setStudents] = useState([]);
   const [error, setError] = useState("");
@@ -66,6 +66,7 @@ export default function AdminDashboard() {
 
   return (
     <DashboardLayout title="Admin Dashboard">
+      <ComplaintReferenceViewer />
       <div className="space-y-10">
 
         {/* HEADER */}

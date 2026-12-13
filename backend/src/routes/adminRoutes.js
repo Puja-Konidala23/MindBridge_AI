@@ -21,6 +21,7 @@ import ComplaintMessage from "../models/ComplaintMessage.js";
 import Complaint from "../models/Complaint.js";
 import privacyGuard from "../utils/privacyGuard.js";
 import { notifyDepartment } from "../services/notificationService.js";
+import ComplaintGroup from "../models/ComplaintGroup.js";
 
 const router = express.Router();
 
@@ -110,6 +111,53 @@ router.patch("/messages/:id/approve", async (req, res) => {
   } catch {
     res.status(400).json({
       message: "Approval failed"
+    });
+  }
+});
+router.get("/complaint-reference/:reference", async (req, res) => {
+  try {
+    const reference = req.params.reference;
+
+    const group = await ComplaintGroup.findOne({
+      groupId: reference
+    })
+      .select("groupId title summary category departmentId complaints affectedStudents urgency priorityScore status deadline escalationReason")
+      .populate("departmentId", "name")
+      .lean();
+
+    if (group) {
+      const complaints = await Complaint.find({
+        _id: { $in: group.complaints },
+        moderationStatus: "approved"
+      }).select(
+        "complaintId title description category urgency status"
+      );
+
+      delete group.complaints;
+
+      return res.json({ group, complaints });
+    }
+
+    const complaint = await Complaint.findOne({
+      complaintId: reference
+    }).select(
+      "complaintId title description category urgency status moderationStatus"
+    );
+
+    if (complaint) {
+      return res.json({
+        group: null,
+        complaints: [complaint]
+      });
+    }
+
+    res.status(404).json({
+      message: "Complaint reference not found"
+    });
+
+  } catch {
+    res.status(500).json({
+      message: "Unable to retrieve complaint"
     });
   }
 });
